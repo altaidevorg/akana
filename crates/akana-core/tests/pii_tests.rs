@@ -164,3 +164,31 @@ fn plural_role_nouns_stay_out_of_names() {
         assert!(!res.masked_text.contains("Ahmet") && !res.masked_text.contains("Barış"));
     }
 }
+
+/// Nano (XNO) wallet addresses (`nano_` and the older `xrb_` prefix) are masked like the
+/// other crypto wallets; a shortened `nano_` string is left alone.
+#[test]
+fn nano_wallet_addresses_are_masked() {
+    let engine = TurkishPiiEngine::new();
+    for addr in [
+        "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3",
+        "xrb_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3",
+        "nano_1111111111111111111111111111111111111111111111111111hifc8npp",
+    ] {
+        let text = format!("Ödemeyi şu XNO adresine gönderin: {addr} teşekkürler.");
+        let found = engine.detect(&text);
+        assert!(
+            found
+                .iter()
+                .any(|e| e.label == "KRIPTO_CUZDAN" && e.text == addr),
+            "{found:?}"
+        );
+        let res = engine.mask(&text, PiiMode::Tag);
+        assert!(!res.masked_text.contains(addr), "{}", res.masked_text);
+    }
+    let short = "Kod nano_3t6k35gi95xu6 idi.";
+    assert!(!engine
+        .detect(short)
+        .iter()
+        .any(|e| e.label == "KRIPTO_CUZDAN"));
+}
