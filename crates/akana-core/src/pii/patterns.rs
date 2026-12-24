@@ -388,9 +388,10 @@ lazy_static! {
         r"(?i)\b(?:mac(?:\s*adresi?)?[:\s]*)?((?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2})\b")
     ).unwrap();
 
-    /// Cryptocurrency Wallet Address (BTC, ETH, TRON, etc.).
+    /// Cryptocurrency Wallet Address (BTC, ETH, TRON, Nano (XNO), etc.).
+    /// A Nano address is `nano_` (or the older `xrb_`) and 60 characters of Nano's base32.
     pub static ref CRYPTO_WALLET_REGEX: Regex = Regex::new(
-        r"\b(bc1[a-zA-HJ-NP-Z0-9]{25,59}|0x[a-fA-F0-9]{40}|T[A-Za-z1-9]{33})\b"
+        r"\b(bc1[a-zA-HJ-NP-Z0-9]{25,59}|0x[a-fA-F0-9]{40}|T[A-Za-z1-9]{33}|(?:nano|xrb)_[13][13-9a-km-uw-z]{59})\b"
     ).unwrap();
 
     /// IMEI device number (15 digits).

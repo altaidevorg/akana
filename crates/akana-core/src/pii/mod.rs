@@ -1371,6 +1371,8 @@ impl TurkishPiiEngine {
             || text.sz_find("0x").is_some()
             || text.sz_find("0X").is_some()
             || text.sz_find("T").is_some()
+            || text.sz_find("nano_").is_some()
+            || text.sz_find("xrb_").is_some()
         {
             for mat in CRYPTO_WALLET_REGEX.find_iter(text) {
                 out.push(PiiEntity {
